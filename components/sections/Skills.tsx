@@ -1,71 +1,50 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { fadeInUp, staggerContainer } from "@/lib/animations";
-
-const skillCategories = [
-  {
-    category: "Frontend",
-    skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
-  },
-  {
-    category: "Backend",
-    skills: ["Node.js", "Express", "PostgreSQL", "MongoDB", "REST APIs"],
-  },
-  {
-    category: "Tools",
-    skills: ["Git", "Docker", "VS Code", "Figma", "Postman"],
-  },
-];
+import { SectionShell } from "@/components/portfolio/SectionShell";
+import { SectionEyebrow } from "@/components/portfolio/SectionEyebrow";
+import { DisplayHeading } from "@/components/portfolio/DisplayHeading";
+import { StackColumn } from "@/components/portfolio/StackColumn";
+import { siteContent } from "@/lib/content";
+import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
 export function Skills() {
+  const { item, container } = useScrollReveal();
+  const { stackSection } = siteContent;
+
   return (
-    <section
-      id="skills"
-      className="px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
-    >
-      <div className="container mx-auto max-w-6xl">
+    <SectionShell id="skills" tone="canvas">
+      <div className="container mx-auto max-w-7xl">
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={fadeInUp}
-          className="mb-16 text-center"
+          viewport={{ once: true, margin: "-80px" }}
+          variants={item}
+          className="max-w-3xl"
         >
-          <h2 className="mb-4">Skills & Technologies</h2>
-          <p className="text-lg text-muted-foreground text-content-wide mx-auto">
-            Technologies and tools I work with
+          <SectionEyebrow>{stackSection.eyebrow}</SectionEyebrow>
+          <DisplayHeading as="h2" className="mt-4">
+            {stackSection.title}
+          </DisplayHeading>
+          <p className="mt-6 max-w-prose text-base leading-relaxed text-muted-foreground">
+            {stackSection.subtitle}
           </p>
         </motion.div>
+
         <motion.div
-          variants={staggerContainer}
+          className="mt-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-4"
+          variants={container}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          className="grid gap-8 md:grid-cols-3"
+          viewport={{ once: true, margin: "-60px" }}
         >
-          {skillCategories.map((category, index) => (
-            <motion.div
-              key={index}
-              variants={fadeInUp}
-              className="rounded-lg border bg-card p-6"
-            >
-              <h3 className="mb-6 text-xl font-semibold">{category.category}</h3>
-              <div className="flex flex-wrap gap-3">
-                {category.skills.map((skill, skillIndex) => (
-                  <span
-                    key={skillIndex}
-                    className="rounded-md bg-primary/10 px-3 py-1.5 text-sm font-medium text-primary"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
+          {siteContent.stackGroups.map((group) => (
+            <motion.div key={group.id} variants={item}>
+              <StackColumn group={group} />
             </motion.div>
           ))}
         </motion.div>
       </div>
-    </section>
+    </SectionShell>
   );
 }
-

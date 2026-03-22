@@ -1,123 +1,120 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { SectionShell } from "@/components/portfolio/SectionShell";
+import { SectionEyebrow } from "@/components/portfolio/SectionEyebrow";
+import { DisplayHeading } from "@/components/portfolio/DisplayHeading";
+import { ContactPanel } from "@/components/portfolio/ContactPanel";
+import {
+  MonolithInput,
+  MonolithTextarea,
+} from "@/components/portfolio/MonolithInput";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { fadeInUp, staggerContainer } from "@/lib/animations";
-import { Mail, Linkedin, Github, Twitter } from "lucide-react";
+import { siteContent } from "@/lib/content";
+import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
 export function Contact() {
+  const { item, container } = useScrollReveal();
+  const { contactSection, contact } = siteContent;
+
   return (
-    <section
-      id="contact"
-      className="px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
-    >
-      <div className="container mx-auto max-w-4xl">
+    <SectionShell id="contact" tone="canvas">
+      <div className="container mx-auto max-w-7xl">
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={fadeInUp}
-          className="mb-16 text-center"
+          viewport={{ once: true, margin: "-80px" }}
+          variants={item}
+          className="max-w-4xl"
         >
-          <h2 className="mb-4">Get In Touch</h2>
-          <p className="text-lg text-muted-foreground text-content-wide mx-auto">
-            Have a project in mind? Let's work together to bring it to life.
+          <SectionEyebrow>{contactSection.eyebrow}</SectionEyebrow>
+          <DisplayHeading as="h2" size="xl" className="mt-4">
+            {contactSection.title}
+          </DisplayHeading>
+          <p className="mt-6 max-w-prose text-base leading-relaxed text-muted-foreground">
+            {contactSection.subtitle}
           </p>
         </motion.div>
-        <div className="grid gap-12 md:grid-cols-2">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeInUp}
-            className="space-y-6"
-          >
-            <div>
-              <h3 className="mb-4 text-xl font-semibold">Contact Information</h3>
-              <p className="mb-6 text-muted-foreground text-content">
-                Feel free to reach out through any of these channels. I'm always
-                open to discussing new projects and opportunities.
-              </p>
-              <div className="space-y-4">
-                <a
-                  href="mailto:contact@example.com"
-                  className="flex items-center gap-3 text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  <Mail className="h-5 w-5" />
-                  <span>contact@example.com</span>
-                </a>
-              </div>
-            </div>
-            <div>
-              <h4 className="mb-4 text-lg font-semibold">Follow Me</h4>
-              <div className="flex gap-4">
-                <a
-                  href="#"
-                  className="rounded-full border p-3 text-muted-foreground transition-colors hover:border-primary hover:text-primary"
-                  aria-label="LinkedIn"
-                >
-                  <Linkedin className="h-5 w-5" />
-                </a>
-                <a
-                  href="#"
-                  className="rounded-full border p-3 text-muted-foreground transition-colors hover:border-primary hover:text-primary"
-                  aria-label="GitHub"
-                >
-                  <Github className="h-5 w-5" />
-                </a>
-                <a
-                  href="#"
-                  className="rounded-full border p-3 text-muted-foreground transition-colors hover:border-primary hover:text-primary"
-                  aria-label="Twitter"
-                >
-                  <Twitter className="h-5 w-5" />
-                </a>
-              </div>
-            </div>
+
+        <motion.div
+          className="mt-16 grid gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-20"
+          variants={container}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-60px" }}
+        >
+          <motion.div variants={item}>
+            <ContactPanel
+              email={contact.email}
+              phone={contact.phone}
+              blurb={contact.blurb}
+              availability={contact.availability}
+              socials={contact.socials}
+            />
           </motion.div>
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeInUp}
-          >
-            <Card>
-              <CardHeader>
-                <CardTitle>Send a Message</CardTitle>
-                <CardDescription>
-                  Fill out the form below and I'll get back to you as soon as possible.
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <form className="space-y-4">
-                  <div className="space-y-2">
-                    <Input type="text" placeholder="Your Name" required />
-                  </div>
-                  <div className="space-y-2">
-                    <Input type="email" placeholder="Your Email" required />
-                  </div>
-                  <div className="space-y-2">
-                    <Input type="text" placeholder="Subject" required />
-                  </div>
-                  <div className="space-y-2">
-                    <textarea
-                      className="flex min-h-[120px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                      placeholder="Your Message"
-                      required
-                    />
-                  </div>
-                  <Button type="submit" className="w-full">
-                    Send Message
-                  </Button>
-                </form>
-              </CardContent>
-            </Card>
+
+          <motion.div variants={item} className="bg-surface-high p-8 sm:p-10">
+            <p className="text-label-sm text-primary">Compose</p>
+            <p className="mt-2 font-mono text-xs text-muted-foreground">
+              Presentational form — no submission pipeline yet.
+            </p>
+            <form className="mt-8 space-y-8" aria-label="Contact form">
+              <div className="space-y-2">
+                <label htmlFor="contact-name" className="text-label-sm text-muted-foreground">
+                  Name
+                </label>
+                <MonolithInput
+                  id="contact-name"
+                  name="name"
+                  type="text"
+                  autoComplete="name"
+                  placeholder="Ada Lovelace"
+                  required
+                />
+              </div>
+              <div className="space-y-2">
+                <label htmlFor="contact-email" className="text-label-sm text-muted-foreground">
+                  Email
+                </label>
+                <MonolithInput
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  placeholder="you@domain.com"
+                  required
+                />
+              </div>
+              <div className="space-y-2">
+                <label htmlFor="contact-subject" className="text-label-sm text-muted-foreground">
+                  Subject
+                </label>
+                <MonolithInput
+                  id="contact-subject"
+                  name="subject"
+                  type="text"
+                  placeholder="Project brief"
+                  required
+                />
+              </div>
+              <div className="space-y-2">
+                <label htmlFor="contact-message" className="text-label-sm text-muted-foreground">
+                  Message
+                </label>
+                <MonolithTextarea
+                  id="contact-message"
+                  name="message"
+                  placeholder="Constraints, timeline, links."
+                  required
+                />
+              </div>
+              <Button type="button" className="w-full sm:w-auto">
+                SEND TRANSMISSION
+              </Button>
+            </form>
           </motion.div>
-        </div>
+        </motion.div>
       </div>
-    </section>
+    </SectionShell>
   );
 }
-

@@ -1,77 +1,65 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { fadeInUp } from "@/lib/animations";
+import { SectionShell } from "@/components/portfolio/SectionShell";
+import { SectionEyebrow } from "@/components/portfolio/SectionEyebrow";
+import { DisplayHeading } from "@/components/portfolio/DisplayHeading";
+import { JourneyItem } from "@/components/portfolio/JourneyItem";
+import { siteContent } from "@/lib/content";
+import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
 export function About() {
+  const { item, container } = useScrollReveal();
+  const { aboutSection, about, timeline } = siteContent;
+
   return (
-    <section
-      id="about"
-      className="px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
-    >
-      <div className="container mx-auto max-w-6xl">
+    <SectionShell id="about" tone="lowest">
+      <div className="container mx-auto max-w-7xl">
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={fadeInUp}
-          className="mb-12 text-center"
+          viewport={{ once: true, margin: "-80px" }}
+          variants={item}
+          className="max-w-3xl"
         >
-          <h2 className="mb-4">About Me</h2>
-          <p className="text-lg text-muted-foreground text-content-wide mx-auto">
-            Get to know more about my background and passion for development
+          <SectionEyebrow>{aboutSection.eyebrow}</SectionEyebrow>
+          <DisplayHeading as="h2" className="mt-4">
+            {aboutSection.title}
+          </DisplayHeading>
+          <p className="mt-6 max-w-prose text-base leading-relaxed text-muted-foreground">
+            {aboutSection.subtitle}
           </p>
         </motion.div>
-        <div className="grid gap-12 md:grid-cols-2 md:items-center">
+
+        <div className="mt-16 grid gap-16 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeInUp}
-            className="relative aspect-square w-full max-w-md mx-auto"
+            viewport={{ once: true, margin: "-40px" }}
+            variants={item}
+            className="space-y-6 text-content-wide text-base leading-relaxed text-muted-foreground"
           >
-            <div className="relative h-full w-full rounded-lg bg-muted">
-              {/* Placeholder for avatar image */}
-              <div className="flex h-full items-center justify-center text-muted-foreground">
-                <span className="text-4xl">👤</span>
-              </div>
-            </div>
+            {about.paragraphs.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
           </motion.div>
+
           <motion.div
+            className="space-y-10 bg-surface-low p-8 sm:p-10"
+            variants={container}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeInUp}
-            className="space-y-6 text-content"
+            viewport={{ once: true, margin: "-40px" }}
           >
-            <p className="text-muted-foreground">
-              I'm a dedicated developer with a passion for creating elegant and
-              efficient solutions. With expertise in modern web technologies, I
-              bring ideas to life through clean code and thoughtful design.
-            </p>
-            <p className="text-muted-foreground">
-              My journey in development has been driven by curiosity and a
-              commitment to continuous learning. I enjoy tackling complex
-              challenges and turning them into user-friendly experiences.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <span className="rounded-full bg-primary/10 px-4 py-2 text-sm font-medium text-primary">
-                React
-              </span>
-              <span className="rounded-full bg-primary/10 px-4 py-2 text-sm font-medium text-primary">
-                Next.js
-              </span>
-              <span className="rounded-full bg-primary/10 px-4 py-2 text-sm font-medium text-primary">
-                TypeScript
-              </span>
-              <span className="rounded-full bg-primary/10 px-4 py-2 text-sm font-medium text-primary">
-                Tailwind CSS
-              </span>
-            </div>
+            <p className="text-label-sm text-primary">Timeline</p>
+            {timeline.map((entry) => (
+              <motion.div key={entry.id} variants={item}>
+                <JourneyItem entry={entry} />
+              </motion.div>
+            ))}
           </motion.div>
         </div>
       </div>
-    </section>
+    </SectionShell>
   );
 }
-
